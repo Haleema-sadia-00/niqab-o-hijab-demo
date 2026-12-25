@@ -4,6 +4,8 @@ A concept demo storefront for **Niqab o Hijab** (@niqab_o_hijab.pk), a Pakistani
 Prepared by **Haleema Sadia** as a portfolio/demo piece. This is not the brand's official website yet.
 
 ## Features
+- Brand pink / black / white colour scheme from the Niqab o Hijab logo, with the real logo in the header
+- Real product photos (signature, maroon pashmina, plain, pearl charm and Queen brooch niqabs)
 - 3D tilting hero card (mouse + phone motion)
 - 5-product collection with category filters
 - Tap-to-flip 3D product cards with details
