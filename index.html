@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Niqab o Hijab — Luxury Saudi Niqabs</title>
+<meta name="description" content="Niqab o Hijab — Pakistan's luxury Saudi niqabs and accessories. Wrapped in modesty. Defined by you.">
+<style>
+  :root{
+    --ink:#141210; --ivory:#faf5ee; --cream:#f3eadd;
+    --gold:#c19a3d; --gold2:#e6c877; --blush:#e9c4c7; --rose:#b76e79;
+    --card:#fffdf9; --muted:#6f655a; --line:#e7dccb;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{font-family:Georgia,'Times New Roman',serif;background:var(--ivory);color:var(--ink);overflow-x:hidden}
+  .sans{font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+  /* header */
+  header{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+    padding:14px 22px;background:rgba(250,245,238,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+  .logo .mark{width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--gold2);
+    display:grid;place-items:center;font-size:15px;letter-spacing:1px;border:2px solid var(--gold)}
+  .logo b{font-size:19px;letter-spacing:2.5px;display:block;line-height:1}
+  .logo small{font-size:10px;letter-spacing:3px;color:var(--rose);text-transform:uppercase}
+  nav{display:flex;gap:26px;align-items:center}
+  nav a{color:var(--ink);text-decoration:none;font-size:13px;letter-spacing:2px;text-transform:uppercase}
+  nav a:hover{color:var(--rose)}
+  .catbtn{background:var(--ink);color:#fff;border:none;padding:11px 18px;border-radius:999px;cursor:pointer;
+    font-size:12px;letter-spacing:2px;text-transform:uppercase;transition:.3s}
+  .catbtn:hover{background:var(--rose);transform:translateY(-1px)}
+  @media(max-width:760px){nav a{display:none}.logo b{font-size:16px}}
+  /* hero */
+  .hero{min-height:100svh;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:20px;
+    padding:120px 6vw 60px;position:relative;
+    background:radial-gradient(900px 500px at 85% 15%,#f6e3d3 0,transparent 60%),
+               radial-gradient(700px 500px at 5% 90%,#f3dede 0,transparent 55%),var(--ivory)}
+  .eyebrow{letter-spacing:4px;text-transform:uppercase;font-size:11px;color:var(--rose);margin-bottom:18px}
+  h1{font-size:clamp(44px,7vw,88px);line-height:.98;font-weight:400}
+  h1 em{font-style:italic;color:var(--gold)}
+  .arabic{font-size:clamp(22px,3vw,34px);color:var(--rose);margin:16px 0 6px}
+  .sub{font-size:clamp(15px,1.6vw,18px);color:var(--muted);max-width:520px;line-height:1.65;margin:14px 0 30px}
+  .cta{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:15px 26px;border-radius:999px;text-decoration:none;
+    font-size:13px;letter-spacing:2px;text-transform:uppercase;transition:.3s;border:1px solid var(--ink)}
+  .btn.dark{background:var(--ink);color:#fff}.btn.dark:hover{background:var(--rose);border-color:var(--rose);transform:translateY(-2px)}
+  .btn.light{color:var(--ink);background:transparent}.btn.light:hover{background:#fff;transform:translateY(-2px)}
+  .badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}
+  .badge{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;border:1px solid var(--line);
+    background:rgba(255,255,255,.65);padding:8px 14px;border-radius:999px;color:var(--muted)}
+  /* 3d hero card */
+  .stage{perspective:1200px;display:grid;place-items:center}
+  .hero-card{width:min(430px,86vw);aspect-ratio:4/5;border-radius:28px;position:relative;transform-style:preserve-3d;
+    background:linear-gradient(160deg,#221d18,#0e0c0a 60%);box-shadow:0 50px 90px rgba(20,16,10,.35);
+    transition:transform .25s ease-out;overflow:hidden}
+  .hero-card:before{content:"";position:absolute;inset:14px;border:1px solid rgba(230,200,119,.45);border-radius:20px;pointer-events:none;z-index:3}
+  .hero-card svg{position:absolute;inset:0;width:100%;height:100%}
+  .hero-tag{position:absolute;left:0;right:0;bottom:34px;text-align:center;color:#f5ead2;z-index:4;transform:translateZ(55px)}
+  .hero-tag b{display:block;font-size:24px;letter-spacing:4px;font-weight:400}
+  .hero-tag span{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold2)}
+  .float{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3d6,var(--gold));
+    opacity:.85;animation:floaty 5s ease-in-out infinite;z-index:2}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+  .hint{text-align:center;color:var(--muted);font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-top:16px}
+  @media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:110px;text-align:center}
+    .sub{margin-inline:auto}.cta,.badges{justify-content:center}}
+  /* marquee */
+  .marquee{background:var(--ink);color:var(--gold2);overflow:hidden;padding:14px 0;white-space:nowrap}
+  .marquee div{display:inline-block;animation:scroll 26s linear infinite;font-size:13px;letter-spacing:4px;text-transform:uppercase}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+  /* shop */
+  section{padding:90px 6vw}
+  .sec-head{text-align:center;margin-bottom:14px}
+  .sec-head h2{font-size:clamp(34px,5vw,56px);font-weight:400}
+  .sec-head h2 em{color:var(--gold);font-style:italic}
+  .sec-head p{color:var(--muted);margin-top:10px}
+  .chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:30px 0 44px}
+  .chip{border:1px solid var(--line);background:#fff;padding:10px 20px;border-radius:999px;cursor:pointer;
+    font-size:12px;letter-spacing:2px;text-transform:uppercase;transition:.25s}
+  .chip.on,.chip:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:26px;max-width:1240px;margin:auto}
+  .flip{perspective:1100px;height:470px;cursor:pointer;opacity:0;transform:translateY(34px);transition:opacity .7s,transform .7s}
+  .flip.show{opacity:1;transform:none}
+  .flip.hide{display:none}
+  .inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+  .flip.flipped .inner{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;overflow:hidden;
+    background:var(--card);border:1px solid var(--line);box-shadow:0 24px 50px rgba(60,45,25,.12);display:flex;flex-direction:column}
+  .back{transform:rotateY(180deg);background:linear-gradient(165deg,#211b15,#100d0a);color:#f3e9d4;padding:30px}
+  .art{flex:1;position:relative;overflow:hidden}
+  .art svg{width:100%;height:100%;display:block;transition:transform .6s}
+  .flip:hover .art svg{transform:scale(1.06) rotate(-1deg)}
+  .tag{position:absolute;top:16px;left:16px;background:rgba(20,18,16,.85);color:var(--gold2);font-size:10px;
+    letter-spacing:2px;text-transform:uppercase;padding:7px 12px;border-radius:999px;z-index:2}
+  .zoom{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:none;cursor:pointer;z-index:2;
+    background:rgba(255,255,255,.92);font-size:17px;box-shadow:0 8px 20px rgba(0,0,0,.18);transition:.25s}
+  .zoom:hover{transform:scale(1.12);background:var(--gold2)}
+  .info{padding:20px 22px 24px;text-align:center}
+  .info h3{font-size:21px;font-weight:400;letter-spacing:.5px}
+  .info .cat{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--rose);margin:6px 0}
+  .price{font-size:17px;color:var(--gold);font-weight:bold}
+  .tap{font-size:11px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-top:10px}
+  .back h3{font-size:26px;font-weight:400;margin-bottom:6px}
+  .back .cat{color:var(--gold2);font-size:11px;letter-spacing:3px;text-transform:uppercase;margin-bottom:18px}
+  .back p{line-height:1.7;color:#d9cdb6;font-size:15px}
+  .back ul{list-style:none;margin:20px 0;line-height:2;font-size:14px;color:#efe4cb}
+  .back ul li:before{content:"✦ ";color:var(--gold2)}
+  .order{margin-top:auto;display:block;text-align:center;background:#25d366;color:#08351a;text-decoration:none;
+    padding:15px;border-radius:999px;font-weight:bold;letter-spacing:1px;transition:.3s}
+  .order:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(37,211,102,.35)}
+  .back .price{color:var(--gold2);font-size:20px;margin-bottom:14px}
+  /* order steps */
+  .steps{background:linear-gradient(160deg,#1d1813,#0f0d0a);color:#f3e9d4;border-radius:36px;margin:0 4vw;padding:70px 6vw}
+  .steps h2{text-align:center;font-size:clamp(30px,4.5vw,50px);font-weight:400}
+  .steps h2 em{color:var(--gold2);font-style:italic}
+  .stepgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px;margin-top:46px}
+  .step{border:1px solid rgba(230,200,119,.3);border-radius:22px;padding:28px;background:rgba(255,255,255,.03)}
+  .step .n{width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);color:var(--gold2);
+    display:grid;place-items:center;font-size:19px;margin-bottom:16px}
+  .step h4{font-size:19px;font-weight:400;margin-bottom:8px}
+  .step p{color:#cbbd9f;line-height:1.65;font-size:14px}
+  /* footer */
+  footer{text-align:center;padding:80px 6vw 110px}
+  footer .big{font-size:clamp(30px,5vw,54px)}
+  footer .big em{color:var(--gold);font-style:italic}
+  footer p{color:var(--muted);margin:16px auto 28px;max-width:520px;line-height:1.7}
+  .demo-note{margin-top:54px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#b3a58d}
+  /* drawer catalog */
+  .scrim{position:fixed;inset:0;background:rgba(15,12,9,.55);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:.35s;z-index:60}
+  .scrim.on{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;top:0;right:0;height:100dvh;width:min(380px,92vw);background:var(--ivory);z-index:61;
+    transform:translateX(105%);transition:transform .45s cubic-bezier(.2,.8,.2,1);padding:28px;overflow:auto;
+    box-shadow:-30px 0 60px rgba(0,0,0,.25)}
+  .drawer.on{transform:none}
+  .drawer h3{font-size:28px;font-weight:400}
+  .drawer .x{position:absolute;top:20px;right:20px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);
+    background:#fff;cursor:pointer;font-size:16px}
+  .drawer p{color:var(--muted);font-size:14px;margin:8px 0 24px;line-height:1.6}
+  .ditem{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:#fff;border:1px solid var(--line);
+    border-radius:18px;padding:14px;margin-bottom:12px;cursor:pointer;transition:.25s;font-family:inherit}
+  .ditem:hover{transform:translateX(-4px);border-color:var(--gold)}
+  .ditem .thumb{width:56px;height:66px;border-radius:12px;flex:none;display:grid;place-items:center;color:var(--gold2);font-size:20px}
+  .ditem b{font-size:16px;font-weight:400;display:block}
+  .ditem span{font-size:12px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+  .ditem .p{margin-left:auto;color:var(--gold);font-weight:bold;white-space:nowrap}
+  /* zoom modal */
+  .modal{position:fixed;inset:0;z-index:70;display:none;place-items:center;background:rgba(12,10,8,.88);padding:20px}
+  .modal.on{display:grid}
+  .modal .box{width:min(520px,94vw);text-align:center;color:#f3e9d4}
+  .modal .frame{border-radius:26px;overflow:hidden;border:1px solid rgba(230,200,119,.5);aspect-ratio:4/5;background:#191410}
+  .modal .frame svg{width:100%;height:100%;transition:transform .35s}
+  .modal h3{font-size:28px;font-weight:400;margin:20px 0 4px}
+  .modal .controls{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+  .modal button{background:transparent;color:#f3e9d4;border:1px solid rgba(230,200,119,.6);padding:11px 20px;
+    border-radius:999px;cursor:pointer;letter-spacing:1px}
+  .modal button:hover{background:var(--gold);color:#141210}
+  /* mobile bottom bar */
+  .bottombar{display:none}
+  @media(max-width:760px){
+    section{padding:64px 5vw}.flip{height:450px}
+    .bottombar{display:flex;position:fixed;left:14px;right:14px;bottom:14px;z-index:55;gap:10px}
+    .bottombar button,.bottombar a{flex:1;text-align:center;padding:15px;border-radius:999px;border:none;cursor:pointer;
+      font-size:12px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;box-shadow:0 16px 34px rgba(0,0,0,.25)}
+    .bottombar button{background:var(--ink);color:#fff}
+    .bottombar a{background:#25d366;color:#08351a;font-weight:bold}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#">
+    <span class="mark">N·H</span>
+    <span><b>NIQAB O HIJAB</b><small>Luxury Saudi Niqabs</small></span>
+  </a>
+  <nav class="sans">
+    <a href="#shop">Shop</a><a href="#order">How to Order</a>
+    <a href="https://www.instagram.com/niqab_o_hijab.pk" target="_blank" rel="noopener">Instagram</a>
+    <button class="catbtn" onclick="toggleDrawer(true)">Catalogue</button>
+  </nav>
+</header>
+
+<div class="hero">
+  <div>
+    <div class="eyebrow sans">Pakistan's Luxury Saudi Niqab Brand</div>
+    <h1>Wrapped in <em>modesty.</em><br>Defined by you.</h1>
+    <div class="arabic">نِقَاب وَحِجاب</div>
+    <p class="sub">Imported luxury Saudi niqabs and accessories — plain, clip, flap, fancy and pashmina styles,
+      made for graceful everyday coverage. Choose your style, tap order, and we will take care of the rest.</p>
+    <div class="cta sans">
+      <a class="btn dark" href="#shop">Shop the Collection</a>
+      <button class="btn light" onclick="toggleDrawer(true)" style="cursor:pointer;background:transparent">View Catalogue</button>
+    </div>
+    <div class="badges sans">
+      <span class="badge">Half Advance</span><span class="badge">Rs 300 Delivery — Pakistan</span>
+      <span class="badge">Order on WhatsApp</span>
+    </div>
+  </div>
+  <div>
+    <div class="stage">
+      <div class="hero-card" id="heroCard">
+        <span class="float" style="width:16px;height:16px;top:12%;left:14%"></span>
+        <span class="float" style="width:10px;height:10px;top:22%;right:16%;animation-delay:1.2s"></span>
+        <span class="float" style="width:22px;height:22px;bottom:26%;right:10%;animation-delay:2s"></span>
+        <svg viewBox="0 0 400 500" aria-label="Black Saudi niqab illustration">
+          <defs>
+            <linearGradient id="fabric" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#3a342c"/><stop offset=".45" stop-color="#171410"/><stop offset="1" stop-color="#050404"/>
+            </linearGradient>
+            <radialGradient id="glow" cx=".5" cy=".34" r=".55">
+              <stop offset="0" stop-color="#e6c877" stop-opacity=".5"/><stop offset="1" stop-color="#e6c877" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="400" height="500" fill="url(#glow)"/>
+          <path d="M200 62 C118 62 78 132 84 226 C88 300 70 392 44 452 L356 452 C330 392 312 300 316 226 C322 132 282 62 200 62Z" fill="url(#fabric)"/>
+          <path d="M200 62 C150 62 118 104 112 168 C150 140 250 140 288 168 C282 104 250 62 200 62Z" fill="#0b0908"/>
+          <ellipse cx="200" cy="176" rx="62" ry="17" fill="#f0d9c8"/>
+          <path d="M146 176 Q172 162 196 176 Q172 188 146 176Z" fill="#241a12"/>
+          <path d="M204 176 Q228 162 254 176 Q228 188 204 176Z" fill="#241a12"/>
+          <path d="M112 210 C160 238 240 238 288 210 L292 300 C240 330 160 330 108 300Z" fill="#100d0b" opacity=".92"/>
+          <path d="M84 226 C130 268 270 268 316 226" stroke="#c19a3d" stroke-width="2.5" fill="none" opacity=".8"/>
+          <path d="M70 400 C150 436 250 436 330 400" stroke="#c19a3d" stroke-width="2" fill="none" opacity=".55"/>
+          <rect x="172" y="352" width="56" height="30" rx="4" fill="#0a0908" stroke="#c19a3d"/>
+          <text x="200" y="372" text-anchor="middle" fill="#e6c877" font-size="13" letter-spacing="2">N · H</text>
+        </svg>
+        <div class="hero-tag"><span>Signature Collection</span><b>SAUDI NIQAB</b></div>
+      </div>
+    </div>
+    <div class="hint sans">Move your phone / mouse — it follows you</div>
+  </div>
+</div>
+
+<div class="marquee sans"><div id="marquee"></div></div>
+
+<section id="shop">
+  <div class="sec-head">
+    <h2>The <em>Collection</em></h2>
+    <p class="sans">Tap any product to flip it and see details. Tap the magnifier to zoom.</p>
+  </div>
+  <div class="chips sans" id="chips"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<div class="steps" id="order">
+  <h2>Ordering is <em>simple</em></h2>
+  <div class="stepgrid sans">
+    <div class="step"><div class="n">1</div><h4>Choose your style</h4><p>Pick your niqab from the collection and tap the WhatsApp order button on its card.</p></div>
+    <div class="step"><div class="n">2</div><h4>Confirm on WhatsApp</h4><p>Your product name is already written in the message. Just add your size, colour and address.</p></div>
+    <div class="step"><div class="n">3</div><h4>Half advance</h4><p>Send half advance to confirm your order. Delivery is Rs 300 anywhere in Pakistan.</p></div>
+    <div class="step"><div class="n">4</div><h4>Delivered with care</h4><p>Your parcel is packed with love and sent to your doorstep. Remaining payment on delivery.</p></div>
+  </div>
+</div>
+
+<footer>
+  <div class="big">Your modesty, <em>your crown.</em></div>
+  <p class="sans">Follow our newest launches, colours and customer love on Instagram
+    <b>@niqab_o_hijab.pk</b> — and order anytime on WhatsApp.</p>
+  <div class="cta sans" style="justify-content:center">
+    <a class="btn dark" id="footWa" target="_blank" rel="noopener">Order on WhatsApp</a>
+    <a class="btn light" href="https://www.instagram.com/niqab_o_hijab.pk" target="_blank" rel="noopener">Instagram</a>
+  </div>
+  <div class="demo-note sans">Concept demo prepared by Haleema Sadia · Not the official website yet</div>
+</footer>
+
+<div class="scrim" id="scrim" onclick="toggleDrawer(false)"></div>
+<aside class="drawer" id="drawer" aria-label="Catalogue">
+  <button class="x" onclick="toggleDrawer(false)">✕</button>
+  <h3>Catalogue</h3>
+  <p class="sans">Every style in one place. Tap a product to jump to it, then flip its card for details and ordering.</p>
+  <div id="drawerItems"></div>
+</aside>
+
+<div class="modal" id="modal" role="dialog" aria-label="Product zoom">
+  <div class="box">
+    <div class="frame" id="modalFrame"></div>
+    <h3 id="modalTitle"></h3>
+    <div class="sans" id="modalPrice" style="color:var(--gold2)"></div>
+    <div class="controls sans">
+      <button onclick="zoomBy(-.35)">− Zoom out</button>
+      <button onclick="zoomBy(.35)">+ Zoom in</button>
+      <a id="modalOrder" target="_blank" rel="noopener" style="background:#25d366;color:#08351a;padding:11px 20px;border-radius:999px;text-decoration:none;font-weight:bold">Order on WhatsApp</a>
+      <button onclick="closeModal()">Close ✕</button>
+    </div>
+  </div>
+</div>
+
+<div class="bottombar sans">
+  <button onclick="toggleDrawer(true)">Catalogue</button>
+  <a id="barWa" target="_blank" rel="noopener">WhatsApp Order</a>
+</div>
+
+<script>
+const WA = "923702816796";
+const waLink = name => "https://wa.me/" + WA + "?text=" +
+  encodeURIComponent("Assalam o Alaikum! I want to order: " + name + " from Niqab o Hijab. Please share size, colour and delivery details.");
+
+function art(c1,c2,accent,extra){
+  return `<svg viewBox="0 0 400 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><linearGradient id="g${c1.replace('#','')}" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>
+    <rect width="400" height="420" fill="#f6eee1"/>
+    <circle cx="200" cy="185" r="148" fill="${accent}" opacity=".18"/>
+    <circle cx="200" cy="185" r="118" fill="none" stroke="${accent}" stroke-width="1.5" opacity=".55"/>
+    <path d="M200 52 C126 52 92 116 97 196 C100 258 86 330 64 378 L336 378 C314 330 300 258 303 196 C308 116 274 52 200 52Z"
+      fill="url(#g${c1.replace('#','')})"/>
+    <path d="M200 52 C156 52 128 88 122 142 C156 118 244 118 278 142 C272 88 244 52 200 52Z" fill="rgba(0,0,0,.55)"/>
+    <ellipse cx="200" cy="150" rx="52" ry="14" fill="#f0d9c8"/>
+    <path d="M155 150 Q176 139 196 150 Q176 160 155 150Z" fill="#241a12"/>
+    <path d="M204 150 Q224 139 245 150 Q224 160 204 150Z" fill="#241a12"/>
+    <path d="M122 182 C162 206 238 206 278 182 L282 258 C238 284 162 284 118 258Z" fill="rgba(0,0,0,.38)"/>
+    <path d="M97 196 C140 232 260 232 303 196" stroke="${accent}" stroke-width="2.5" fill="none"/>
+    ${extra||""}
+    <rect x="176" y="306" width="48" height="26" rx="4" fill="#100d0a" stroke="${accent}"/>
+    <text x="200" y="324" text-anchor="middle" fill="#e6c877" font-size="12" letter-spacing="2">N · H</text>
+  </svg>`;
+}
+const bow = `<g transform="translate(200 96)"><path d="M0 0 C-34 -26 -58 -8 -44 8 C-32 22 -10 12 0 0Z" fill="#e9a7b4"/>
+  <path d="M0 0 C34 -26 58 -8 44 8 C32 22 10 12 0 0Z" fill="#e9a7b4"/><circle r="8" fill="#b76e79"/></g>`;
+const gems = [150,180,210,240].map(x=>`<circle cx="${x}" cy="${292+Math.abs(195-x)/6}" r="4" fill="#e6c877"/>`).join("");
+const clip = `<rect x="182" y="78" width="36" height="14" rx="7" fill="#c19a3d"/><circle cx="200" cy="85" r="5" fill="#fff3d6"/>`;
+
+const products = [
+ {name:"Plain Saudi Niqab", cat:"Saudi Niqab", price:"Price on WhatsApp", tag:"Signature",
+  desc:"Our signature imported Saudi niqab — soft, breathable and graceful, for full coverage with an effortless drape.",
+  points:["Imported luxury fabric","Black & white colours","Different sizes available"],
+  svg:art("#3a342c","#070605","#c19a3d")},
+ {name:"Bows Niqab", cat:"Saudi Niqab", price:"Rs 1,200", tag:"Customer Favourite",
+  desc:"The sweetest everyday niqab with delicate bows — modest, feminine and loved by our girls.",
+  points:["Cute bow detailing","Light & comfortable","Perfect for daily wear"],
+  svg:art("#2c2721","#0a0806","#e9a7b4",bow)},
+ {name:"Pashmina Saudi Niqab", cat:"Pashmina", price:"Price on WhatsApp", tag:"Trending",
+  desc:"The pashmina look everyone is asking for — warm, royal and photographed beautifully from every angle.",
+  points:["Premium pashmina drape","Winter favourite","Limited pieces"],
+  svg:art("#8a6f52","#4a3826","#e6c877")},
+ {name:"Clip Niqab", cat:"Saudi Niqab", price:"Price on WhatsApp", tag:"Easy Wear",
+  desc:"Clip it and go. Secure fitting, neat front and zero fuss — made for busy days and travel.",
+  points:["Easy clip fitting","Secure & neat","Travel friendly"],
+  svg:art("#403a33","#100d0a","#c19a3d",clip)},
+ {name:"Fancy Saudi Niqab", cat:"Fancy", price:"Price on WhatsApp", tag:"Luxury",
+  desc:"For occasions when modesty meets celebration — delicate golden detailing on our luxury Saudi base.",
+  points:["Golden hand detailing","Occasion ready","Gift packaging available"],
+  svg:art("#33291d","#0d0a06","#e6c877",gems)},
+];
+
+const grid=document.getElementById('grid'), chips=document.getElementById('chips'),
+      drawerItems=document.getElementById('drawerItems');
+const cats=["All",...new Set(products.map(p=>p.cat))];
+cats.forEach((c,i)=>{
+  const b=document.createElement('button'); b.className='chip'+(i?'':' on'); b.textContent=c;
+  b.onclick=()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+    document.querySelectorAll('.flip').forEach((el,j)=>{
+      el.classList.toggle('hide', c!=='All' && products[j].cat!==c); el.classList.remove('flipped');});};
+  chips.appendChild(b);
+});
+
+products.forEach((p,i)=>{
+  const el=document.createElement('article');
+  el.className='flip'; el.id='product-'+i; el.setAttribute('aria-label',p.name);
+  el.innerHTML=`<div class="inner">
+    <div class="face front">
+      <div class="art"><span class="tag sans">${p.tag}</span>
+        <button class="zoom" aria-label="Zoom ${p.name}">🔍</button>${p.svg}</div>
+      <div class="info"><h3>${p.name}</h3><div class="cat sans">${p.cat}</div>
+        <div class="price sans">${p.price}</div><div class="tap sans">Tap card to flip ⟳</div></div>
+    </div>
+    <div class="face back">
+      <h3>${p.name}</h3><div class="cat sans">${p.cat} · Niqab o Hijab</div>
+      <p class="sans">${p.desc}</p>
+      <ul class="sans">${p.points.map(x=>`<li>${x}</li>`).join('')}</ul>
+      <div class="price sans">${p.price} <span style="font-size:12px;color:#cbbd9f">+ Rs 300 delivery</span></div>
+      <a class="order sans" target="_blank" rel="noopener" href="${waLink(p.name)}">Order on WhatsApp</a>
+      <div class="tap sans" style="text-align:center;color:#a5936f">Tap card to flip back</div>
+    </div></div>`;
+  el.addEventListener('click',e=>{
+    if(e.target.closest('a'))return;
+    if(e.target.closest('.zoom')){openModal(i);return;}
+    el.classList.toggle('flipped');
+  });
+  grid.appendChild(el);
+
+  const d=document.createElement('button'); d.className='ditem';
+  d.innerHTML=`<span class="thumb" style="background:linear-gradient(150deg,#2b251e,#0e0c0a)">✦</span>
+    <span><b>${p.name}</b><span>${p.cat}</span></span><span class="p sans">${p.price.replace('Price on WhatsApp','Ask price')}</span>`;
+  d.onclick=()=>{toggleDrawer(false);
+    document.querySelectorAll('.flip').forEach(x=>x.classList.remove('hide','flipped'));
+    document.querySelectorAll('.chip').forEach((x,j)=>x.classList.toggle('on',j===0));
+    setTimeout(()=>{el.scrollIntoView({behavior:'smooth',block:'center'});
+      setTimeout(()=>el.classList.add('flipped'),650);},80);};
+  drawerItems.appendChild(d);
+});
+
+/* drawer */
+function toggleDrawer(on){
+  document.getElementById('drawer').classList.toggle('on',on);
+  document.getElementById('scrim').classList.toggle('on',on);
+  document.body.style.overflow=on?'hidden':'';
+}
+/* zoom modal */
+let zoom=1;
+function openModal(i){
+  const p=products[i]; zoom=1;
+  document.getElementById('modalFrame').innerHTML=p.svg;
+  document.getElementById('modalTitle').textContent=p.name;
+  document.getElementById('modalPrice').textContent=p.price+' · + Rs 300 delivery · Half advance';
+  document.getElementById('modalOrder').href=waLink(p.name);
+  document.getElementById('modal').classList.add('on');
+  document.body.style.overflow='hidden';
+}
+function zoomBy(d){
+  zoom=Math.min(2.6,Math.max(.7,zoom+d));
+  const svg=document.querySelector('#modalFrame svg');
+  if(svg)svg.style.transform=`scale(${zoom})`;
+}
+function closeModal(){
+  document.getElementById('modal').classList.remove('on');
+  document.body.style.overflow='';
+}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();toggleDrawer(false);}});
+
+/* hero 3d tilt */
+const card=document.getElementById('heroCard');
+function tilt(x,y){card.style.transform=`rotateY(${x*16}deg) rotateX(${-y*13}deg)`;}
+card.parentElement.addEventListener('pointermove',e=>{
+  const r=card.getBoundingClientRect();
+  tilt((e.clientX-r.left)/r.width-.5,(e.clientY-r.top)/r.height-.5);
+});
+card.parentElement.addEventListener('pointerleave',()=>card.style.transform='');
+if(window.DeviceOrientationEvent){
+  window.addEventListener('deviceorientation',e=>{
+    if(e.gamma===null)return;
+    tilt(Math.max(-.5,Math.min(.5,e.gamma/70)),Math.max(-.5,Math.min(.5,(e.beta-45)/90)));
+  });
+}
+/* reveal + marquee + links */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show');}),{threshold:.12});
+document.querySelectorAll('.flip').forEach(el=>io.observe(el));
+const words="Luxury Saudi Niqabs ✦ Wrapped in Modesty ✦ Half Advance ✦ Rs 300 Delivery Pakistan ✦ Order on WhatsApp ✦ ";
+document.getElementById('marquee').textContent=words.repeat(4);
+document.getElementById('footWa').href=waLink("a niqab");
+document.getElementById('barWa').href=waLink("a niqab");
+</script>
+</body>
+</html>
