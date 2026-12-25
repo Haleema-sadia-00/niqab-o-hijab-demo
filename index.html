@@ -110,6 +110,51 @@
     padding:15px;border-radius:999px;font-weight:bold;letter-spacing:1px;transition:.3s}
   .order:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(37,211,102,.35)}
   .back .price{color:var(--gold2);font-size:20px;margin-bottom:14px}
+
+  /* product detail page */
+  .detail{display:none;padding:120px 6vw 80px;max-width:1240px;margin:auto}
+  .detail.on{display:block;animation:fadeUp .5s ease}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  .backbtn{background:#fff;border:1px solid var(--line);padding:11px 20px;border-radius:999px;cursor:pointer;
+    font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-bottom:28px;transition:.25s}
+  .backbtn:hover{background:var(--ink);color:#fff}
+  .dgrid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+  .dmain{border-radius:28px;overflow:hidden;border:1px solid var(--line);box-shadow:0 34px 70px rgba(194,37,92,.18);
+    aspect-ratio:4/5;background:#111;position:relative}
+  .dmain img{width:100%;height:100%;object-fit:cover;object-position:center 24%;transition:transform .4s;cursor:zoom-in}
+  .dmain img.zoomed{transform:scale(1.9);cursor:zoom-out}
+  .thumbs{display:flex;gap:12px;margin-top:14px}
+  .thumbs button{width:76px;height:92px;border-radius:16px;overflow:hidden;border:2px solid transparent;padding:0;cursor:pointer;background:#111}
+  .thumbs button.on{border-color:var(--gold)}
+  .thumbs img{width:100%;height:100%;object-fit:cover;object-position:center 24%}
+  .dinfo .cat{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--rose)}
+  .dinfo h2{font-size:clamp(34px,4.6vw,54px);font-weight:400;line-height:1.05;margin:10px 0 14px}
+  .dprice{font-size:24px;color:var(--gold);font-weight:bold}
+  .dprice span{font-size:13px;color:var(--muted);font-weight:normal}
+  .ddesc{color:var(--muted);line-height:1.75;margin:20px 0;font-size:16px}
+  .dpoints{list-style:none;line-height:2.1;margin-bottom:24px}
+  .dpoints li:before{content:"✦ ";color:var(--gold)}
+  .qty{display:flex;align-items:center;gap:16px;margin:22px 0}
+  .qty button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:19px;cursor:pointer}
+  .qty button:hover{background:var(--blush)}
+  .qty b{font-size:19px;min-width:24px;text-align:center}
+  .dorder{display:block;text-align:center;background:#25d366;color:#08351a;text-decoration:none;padding:17px;
+    border-radius:999px;font-weight:bold;letter-spacing:1px;transition:.3s}
+  .dorder:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(37,211,102,.35)}
+  .dmeta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+  .dmeta div{border:1px solid var(--line);border-radius:16px;padding:16px;background:#fff}
+  .dmeta b{display:block;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--rose);margin-bottom:6px}
+  .dmeta span{color:var(--muted);font-size:14px;line-height:1.55}
+  .related{margin-top:64px}
+  .related h3{font-size:30px;font-weight:400;text-align:center;margin-bottom:26px}
+  .relgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px}
+  .relcard{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;cursor:pointer;text-align:center;
+    padding:0 0 18px;font-family:inherit;transition:.3s}
+  .relcard:hover{transform:translateY(-5px);box-shadow:0 22px 44px rgba(194,37,92,.16)}
+  .relcard img{width:100%;height:220px;object-fit:cover;object-position:center 24%}
+  .relcard b{display:block;font-size:18px;font-weight:400;margin:14px 10px 4px}
+  .relcard span{color:var(--gold);font-weight:bold;font-size:14px}
+  @media(max-width:860px){.dgrid{grid-template-columns:1fr}.detail{padding-top:104px}}
   /* order steps */
   .steps{background:linear-gradient(160deg,#161616,#000000 65%,#3d0a1e);color:#ffeef4;border-radius:36px;margin:0 4vw;padding:70px 6vw}
   .steps h2{text-align:center;font-size:clamp(30px,4.5vw,50px);font-weight:400}
@@ -216,10 +261,46 @@
 <section id="shop">
   <div class="sec-head">
     <h2>The <em>Collection</em></h2>
-    <p class="sans">Tap any product to flip it and see details. Tap the magnifier to zoom.</p>
+    <p class="sans">Tap any product to open its full page — photos, description and ordering.</p>
   </div>
   <div class="chips sans" id="chips"></div>
   <div class="grid" id="grid"></div>
+</section>
+
+
+<section class="detail" id="detail" aria-label="Product details">
+  <button class="backbtn sans" onclick="closeProduct()">← Back to Collection</button>
+  <div class="dgrid">
+    <div>
+      <div class="dmain"><img id="dImg" src="" alt=""></div>
+      <div class="thumbs" id="dThumbs"></div>
+      <div class="hint sans">Tap photo to zoom</div>
+    </div>
+    <div class="dinfo">
+      <div class="cat sans" id="dCat"></div>
+      <h2 id="dName"></h2>
+      <div class="dprice sans" id="dPrice"></div>
+      <p class="ddesc sans" id="dDesc"></p>
+      <ul class="dpoints sans" id="dPoints"></ul>
+      <div class="qty sans">
+        <span style="letter-spacing:2px;text-transform:uppercase;font-size:12px">Quantity</span>
+        <button onclick="changeQty(-1)" aria-label="Decrease quantity">−</button>
+        <b id="dQty">1</b>
+        <button onclick="changeQty(1)" aria-label="Increase quantity">+</button>
+      </div>
+      <a class="dorder sans" id="dOrder" target="_blank" rel="noopener">Order on WhatsApp</a>
+      <div class="dmeta sans">
+        <div><b>Payment</b><span>Half advance to confirm your order, remaining on delivery.</span></div>
+        <div><b>Delivery</b><span>Rs 300 delivery anywhere in Pakistan.</span></div>
+        <div><b>Size &amp; Colour</b><span>Confirm your size and colour on WhatsApp while ordering.</span></div>
+        <div><b>Packaging</b><span>Packed with love, with a thank-you card in every parcel.</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="related">
+    <h3>You may also <em style="color:var(--gold)">love</em></h3>
+    <div class="relgrid" id="dRelated"></div>
+  </div>
 </section>
 
 <div class="steps" id="order">
@@ -247,7 +328,7 @@
 <aside class="drawer" id="drawer" aria-label="Catalogue">
   <button class="x" onclick="toggleDrawer(false)">✕</button>
   <h3>Catalogue</h3>
-  <p class="sans">Every style in one place. Tap a product to jump to it, then flip its card for details and ordering.</p>
+  <p class="sans">Every style in one place. Tap a product to open its full page with photos, description and ordering.</p>
   <div id="drawerItems"></div>
 </aside>
 
@@ -277,23 +358,23 @@ const waLink = name => "https://wa.me/" + WA + "?text=" +
 
 const products = [
  {name:"Signature Saudi Niqab", cat:"Saudi Niqab", price:"Price on WhatsApp", tag:"Signature",
-  img:"images/signature-side.jpg",
+  img:"images/signature-side.jpg", gallery:["images/signature-side.jpg","images/pearl-charm-back.jpg","images/plain-saudi-front.jpg"],
   desc:"Our signature imported Saudi niqab with the Niqab o Hijab label — full coverage, neat front and an effortless drape.",
   points:["Imported luxury fabric","Brand label detailing","Different sizes available"]},
  {name:"Maroon Pashmina Niqab", cat:"Pashmina", price:"Price on WhatsApp", tag:"Trending",
-  img:"images/pashmina-maroon.jpg",
+  img:"images/pashmina-maroon.jpg", gallery:["images/pashmina-maroon.jpg"],
   desc:"The pashmina look everyone is asking for — rich maroon paisley, warm and royal from every angle.",
   points:["Premium pashmina drape","Paisley border detailing","Winter favourite"]},
  {name:"Plain Saudi Niqab", cat:"Saudi Niqab", price:"Price on WhatsApp", tag:"Everyday Grace",
-  img:"images/plain-saudi-front.jpg",
+  img:"images/plain-saudi-front.jpg", gallery:["images/plain-saudi-front.jpg","images/signature-side.jpg"],
   desc:"Clean, classic and graceful — the everyday Saudi niqab our girls reach for again and again.",
   points:["Soft breathable fabric","Neat eye opening","Perfect for daily wear"]},
  {name:"Pearl Charm Niqab", cat:"Fancy", price:"Price on WhatsApp", tag:"Luxury Detail",
-  img:"images/pearl-charm-back.jpg",
+  img:"images/pearl-charm-back.jpg", gallery:["images/pearl-charm-back.jpg","images/signature-side.jpg"],
   desc:"A delicate pearl charm at the back turns simple black into quiet luxury. Modesty, finished beautifully.",
   points:["Pearl charm detailing","Elegant back drape","Occasion ready"]},
  {name:"Queen Brooch Niqab", cat:"Fancy", price:"Price on WhatsApp", tag:"Gift Ready",
-  img:"images/queen-flatlay.jpg",
+  img:"images/queen-flatlay.jpg", gallery:["images/queen-flatlay.jpg"],
   desc:"Our black niqabs with the golden Queen brooch — packed with love and a thank-you card in every parcel.",
   points:["Golden Queen brooch","Gift-ready packaging","Thank-you card included"]},
 ];
@@ -317,7 +398,7 @@ products.forEach((p,i)=>{
       <div class="art"><span class="tag sans">${p.tag}</span>
         <button class="zoom" aria-label="Zoom ${p.name}">🔍</button><img src="${p.img}" alt="${p.name}" loading="lazy"></div>
       <div class="info"><h3>${p.name}</h3><div class="cat sans">${p.cat}</div>
-        <div class="price sans">${p.price}</div><div class="tap sans">Tap card to flip ⟳</div></div>
+        <div class="price sans">${p.price}</div><div class="tap sans">Tap to view full details →</div></div>
     </div>
     <div class="face back">
       <h3>${p.name}</h3><div class="cat sans">${p.cat} · Niqab o Hijab</div>
@@ -330,20 +411,90 @@ products.forEach((p,i)=>{
   el.addEventListener('click',e=>{
     if(e.target.closest('a'))return;
     if(e.target.closest('.zoom')){openModal(i);return;}
-    el.classList.toggle('flipped');
+    openProduct(i);
   });
   grid.appendChild(el);
 
   const d=document.createElement('button'); d.className='ditem';
   d.innerHTML=`<img class="thumb" src="${p.img}" alt="">
     <span><b>${p.name}</b><span>${p.cat}</span></span><span class="p sans">${p.price.replace('Price on WhatsApp','Ask price')}</span>`;
-  d.onclick=()=>{toggleDrawer(false);
-    document.querySelectorAll('.flip').forEach(x=>x.classList.remove('hide','flipped'));
-    document.querySelectorAll('.chip').forEach((x,j)=>x.classList.toggle('on',j===0));
-    setTimeout(()=>{el.scrollIntoView({behavior:'smooth',block:'center'});
-      setTimeout(()=>el.classList.add('flipped'),650);},80);};
+  d.onclick=()=>{toggleDrawer(false);openProduct(i);};
   drawerItems.appendChild(d);
 });
+
+
+/* product detail page */
+let currentProduct=0, qty=1;
+function detailOrderLink(){
+  const p=products[currentProduct];
+  return "https://wa.me/"+WA+"?text="+encodeURIComponent(
+    "Assalam o Alaikum! I want to order: "+p.name+" (Quantity: "+qty+") from Niqab o Hijab. Please share size, colour and delivery details.");
+}
+function openProduct(i,push=true){
+  currentProduct=i; qty=1;
+  const p=products[i];
+  document.getElementById('dCat').textContent=p.cat+" · Niqab o Hijab";
+  document.getElementById('dName').textContent=p.name;
+  document.getElementById('dPrice').innerHTML=p.price+' <span>+ Rs 300 delivery · Half advance</span>';
+  document.getElementById('dDesc').textContent=p.desc;
+  document.getElementById('dPoints').innerHTML=p.points.map(x=>'<li>'+x+'</li>').join('');
+  document.getElementById('dQty').textContent=qty;
+  document.getElementById('dOrder').href=detailOrderLink();
+  const main=document.getElementById('dImg');
+  main.src=p.img; main.alt=p.name; main.classList.remove('zoomed');
+  main.onclick=()=>main.classList.toggle('zoomed');
+  const thumbs=document.getElementById('dThumbs');
+  thumbs.innerHTML='';
+  (p.gallery||[p.img]).forEach((src,j)=>{
+    const b=document.createElement('button');
+    if(j===0)b.className='on';
+    b.innerHTML='<img src="'+src+'" alt="">';
+    b.onclick=()=>{main.src=src;main.classList.remove('zoomed');
+      thumbs.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');};
+    thumbs.appendChild(b);
+  });
+  const rel=document.getElementById('dRelated');
+  rel.innerHTML='';
+  products.forEach((q,j)=>{
+    if(j===i)return;
+    const c=document.createElement('button'); c.className='relcard';
+    c.innerHTML='<img src="'+q.img+'" alt="'+q.name+'" loading="lazy"><b>'+q.name+'</b><span class="sans">'+q.price+'</span>';
+    c.onclick=()=>openProduct(j);
+    rel.appendChild(c);
+  });
+  document.querySelector('.hero').style.display='none';
+  document.querySelector('.marquee').style.display='none';
+  document.getElementById('shop').style.display='none';
+  document.getElementById('detail').classList.add('on');
+  if(push)history.pushState({product:i},'', '#product-'+i);
+  window.scrollTo({top:0,behavior:'instant'});
+}
+function closeProduct(){
+  document.getElementById('detail').classList.remove('on');
+  document.querySelector('.hero').style.display='';
+  document.querySelector('.marquee').style.display='';
+  document.getElementById('shop').style.display='';
+  history.pushState({},'','#shop');
+  document.getElementById('shop').scrollIntoView({behavior:'smooth'});
+}
+function changeQty(d){
+  qty=Math.min(20,Math.max(1,qty+d));
+  document.getElementById('dQty').textContent=qty;
+  document.getElementById('dOrder').href=detailOrderLink();
+}
+window.addEventListener('popstate',()=>{
+  const m=location.hash.match(/^#product-(\d+)$/);
+  if(m)openProduct(+m[1],false);
+  else if(document.getElementById('detail').classList.contains('on')){
+    document.getElementById('detail').classList.remove('on');
+    document.querySelector('.hero').style.display='';
+    document.querySelector('.marquee').style.display='';
+    document.getElementById('shop').style.display='';
+  }
+});
+if(/^#product-\d+$/.test(location.hash)){
+  openProduct(+location.hash.split('-')[1],false);
+}
 
 /* drawer */
 function toggleDrawer(on){
