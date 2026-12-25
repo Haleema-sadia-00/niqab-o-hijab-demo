@@ -155,6 +155,27 @@
   .relcard b{display:block;font-size:18px;font-weight:400;margin:14px 10px 4px}
   .relcard span{color:var(--gold);font-weight:bold;font-size:14px}
   @media(max-width:860px){.dgrid{grid-template-columns:1fr}.detail{padding-top:104px}}
+
+  /* checkout */
+  .checkout{margin-top:26px;border:1px solid var(--line);border-radius:24px;padding:26px;background:linear-gradient(170deg,#fff,#fff5f8)}
+  .checkout h3{font-size:26px;font-weight:400;margin-bottom:6px}
+  .checkout>p{color:var(--muted);font-size:14px;line-height:1.6;margin-bottom:18px}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--rose);margin-bottom:7px}
+  .field input,.field textarea{width:100%;border:1px solid var(--line);border-radius:14px;padding:13px 15px;
+    font-size:15px;font-family:inherit;background:#fff;outline:none;transition:.25s}
+  .field input:focus,.field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px var(--blush)}
+  .paymethods{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 16px}
+  .pay{border:1.5px solid var(--line);border-radius:16px;padding:15px 8px;text-align:center;cursor:pointer;background:#fff;transition:.25s}
+  .pay b{display:block;font-size:15px}
+  .pay span{font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+  .pay.on{border-color:var(--gold);background:var(--cream);box-shadow:0 10px 24px rgba(214,51,108,.15)}
+  .paynote{border:1px dashed var(--gold2);border-radius:16px;padding:16px;background:#fff;font-size:14px;
+    line-height:1.75;color:var(--muted);margin-bottom:16px}
+  .paynote b{color:var(--ink)}
+  .summary{font-size:14px;line-height:1.9;color:var(--muted);margin-bottom:16px}
+  .summary b{color:var(--ink)}
+  @media(max-width:560px){.paymethods{grid-template-columns:1fr 1fr 1fr}.pay b{font-size:13px}}
   /* order steps */
   .steps{background:linear-gradient(160deg,#161616,#000000 65%,#3d0a1e);color:#ffeef4;border-radius:36px;margin:0 4vw;padding:70px 6vw}
   .steps h2{text-align:center;font-size:clamp(30px,4.5vw,50px);font-weight:400}
@@ -289,9 +310,30 @@
         <button onclick="changeQty(1)" aria-label="Increase quantity">+</button>
       </div>
       <a class="dorder sans" id="dOrder" target="_blank" rel="noopener">Order on WhatsApp</a>
+
+      <div class="checkout sans" id="checkout">
+        <h3>Checkout</h3>
+        <p>Jazak Allah Khair for confirming your order! Fill your details, choose how you will send the half advance, and confirm on WhatsApp.</p>
+        <div class="field"><label for="fName">Name</label><input id="fName" placeholder="Your full name" autocomplete="name"></div>
+        <div class="field"><label for="fContact">Contact Number (on)</label><input id="fContact" placeholder="03XX-XXXXXXX" inputmode="tel" autocomplete="tel"></div>
+        <div class="field"><label for="fAddress">Address</label><textarea id="fAddress" rows="2" placeholder="House, street, area"></textarea></div>
+        <div class="field"><label for="fCity">City</label><input id="fCity" placeholder="Your city"></div>
+        <label style="display:block;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--rose);margin-bottom:7px">Advance Payment Method</label>
+        <div class="paymethods" id="payMethods">
+          <div class="pay on" data-method="JazzCash"><b>JazzCash</b><span>Half Advance</span></div>
+          <div class="pay" data-method="Easypaisa"><b>Easypaisa</b><span>Half Advance</span></div>
+          <div class="pay" data-method="Meezan Bank"><b>Meezan Bank</b><span>Bank Transfer</span></div>
+        </div>
+        <div class="paynote" id="payNote"></div>
+        <div class="summary" id="orderSummary"></div>
+        <button class="dorder sans" style="width:100%;border:none;cursor:pointer;font-size:15px" onclick="submitOrder()">Confirm Order on WhatsApp</button>
+        <p style="text-align:center;color:var(--muted);font-size:13px;margin-top:14px;line-height:1.6">
+          Once the advance payment is done, kindly share the receipt screenshot on WhatsApp and we will confirm your order.
+          Your parcel will be delivered after confirmation, within 1–1.5 weeks.</p>
+      </div>
       <div class="dmeta sans">
-        <div><b>Payment</b><span>Half advance to confirm your order, remaining on delivery.</span></div>
-        <div><b>Delivery</b><span>Rs 300 delivery anywhere in Pakistan.</span></div>
+        <div><b>Payment</b><span>Half advance via JazzCash, Easypaisa or Meezan Bank. Half COD on delivery.</span></div>
+        <div><b>Delivery</b><span>Rs 300 delivery charges, paid to the rider at your doorstep. Delivered within 1–1.5 weeks after confirmation.</span></div>
         <div><b>Size &amp; Colour</b><span>Confirm your size and colour on WhatsApp while ordering.</span></div>
         <div><b>Packaging</b><span>Packed with love, with a thank-you card in every parcel.</span></div>
       </div>
@@ -308,8 +350,8 @@
   <div class="stepgrid sans">
     <div class="step"><div class="n">1</div><h4>Choose your style</h4><p>Pick your niqab from the collection and tap the WhatsApp order button on its card.</p></div>
     <div class="step"><div class="n">2</div><h4>Confirm on WhatsApp</h4><p>Your product name is already written in the message. Just add your size, colour and address.</p></div>
-    <div class="step"><div class="n">3</div><h4>Half advance</h4><p>Send half advance to confirm your order. Delivery is Rs 300 anywhere in Pakistan.</p></div>
-    <div class="step"><div class="n">4</div><h4>Delivered with care</h4><p>Your parcel is packed with love and sent to your doorstep. Remaining payment on delivery.</p></div>
+    <div class="step"><div class="n">3</div><h4>Half advance</h4><p>Send half advance via JazzCash, Easypaisa or Meezan Bank, and share the receipt screenshot. Half COD, Rs 300 delivery paid to the rider.</p></div>
+    <div class="step"><div class="n">4</div><h4>Delivered with care</h4><p>Delivered within 1–1.5 weeks after confirmation, packed with love to your doorstep.</p></div>
   </div>
 </div>
 
@@ -440,6 +482,7 @@ function openProduct(i,push=true){
   document.getElementById('dPoints').innerHTML=p.points.map(x=>'<li>'+x+'</li>').join('');
   document.getElementById('dQty').textContent=qty;
   document.getElementById('dOrder').href=detailOrderLink();
+  renderCheckout();
   const main=document.getElementById('dImg');
   main.src=p.img; main.alt=p.name; main.classList.remove('zoomed');
   main.onclick=()=>main.classList.toggle('zoomed');
@@ -481,6 +524,7 @@ function changeQty(d){
   qty=Math.min(20,Math.max(1,qty+d));
   document.getElementById('dQty').textContent=qty;
   document.getElementById('dOrder').href=detailOrderLink();
+  renderCheckout();
 }
 window.addEventListener('popstate',()=>{
   const m=location.hash.match(/^#product-(\d+)$/);
@@ -494,6 +538,54 @@ window.addEventListener('popstate',()=>{
 });
 if(/^#product-\d+$/.test(location.hash)){
   openProduct(+location.hash.split('-')[1],false);
+}
+
+
+/* checkout + payment methods */
+let payMethod="JazzCash";
+const payNotes={
+  "JazzCash":"<b>JazzCash</b> — Account Title: <b>Sobia</b> · Account Number: <b>0321-XXXXXX7</b><br>Send the half advance, then share the receipt screenshot on WhatsApp. Full account details are shared on WhatsApp while confirming your order.",
+  "Easypaisa":"<b>Easypaisa</b> — Account Title: <b>Sobia</b> · Account Number: <b>0321-XXXXXX7</b><br>Send the half advance, then share the receipt screenshot on WhatsApp. Full account details are shared on WhatsApp while confirming your order.",
+  "Meezan Bank":"<b>Meezan Bank</b> — Account Title: <b>SOBIA</b> · Meezan Digital Centre<br>Send the half advance by bank transfer, then share the receipt screenshot on WhatsApp. Full account number and IBAN are shared on WhatsApp while confirming your order."
+};
+function renderCheckout(){
+  const p=products[currentProduct];
+  document.getElementById('payNote').innerHTML=payNotes[payMethod];
+  document.getElementById('orderSummary').innerHTML=
+    "Your Product: <b>"+p.name+"</b> × "+qty+"<br>"+
+    "Advance Payment: <b>Half</b> via <b>"+payMethod+"</b> · Half COD<br>"+
+    "Delivery Charges: <b>Rs 300</b>, paid to the rider at your doorstep (all over Pakistan)<br>"+
+    "Delivery Time: <b>1–1.5 weeks</b> after confirmation";
+}
+document.querySelectorAll('#payMethods .pay').forEach(el=>{
+  el.onclick=()=>{
+    document.querySelectorAll('#payMethods .pay').forEach(x=>x.classList.remove('on'));
+    el.classList.add('on'); payMethod=el.dataset.method; renderCheckout();
+  };
+});
+function submitOrder(){
+  const name=document.getElementById('fName').value.trim();
+  const contact=document.getElementById('fContact').value.trim();
+  const address=document.getElementById('fAddress').value.trim();
+  const city=document.getElementById('fCity').value.trim();
+  if(!name||!contact||!address||!city){
+    alert("Please fill your name, contact number, address and city first.");
+    return;
+  }
+  const p=products[currentProduct];
+  const msg="Jazak Allah Khair for Confirm your Order!\n"+
+    "Kindly Share Details\n"+
+    "Name: "+name+"\n"+
+    "Contact Number (on): "+contact+"\n"+
+    "Address: "+address+"\n"+
+    "City: "+city+"\n"+
+    "Your Product: "+p.name+" (Quantity: "+qty+")\n"+
+    "Advance Payment: Half via "+payMethod+"\n"+
+    "Half COD\n"+
+    "Delivery Charges Paid to rider on your door Step\n"+
+    "All Over Pakistan DC 300\n"+
+    "I will share the advance payment receipt screenshot here.";
+  window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg),"_blank");
 }
 
 /* drawer */
